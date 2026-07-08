@@ -1,0 +1,31 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_USER: gymbegin
+      POSTGRES_PASSWORD: gymbegin
+      POSTGRES_DB: gymbegin
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  backend:
+    build:
+      context: ./backend
+    command: ["go", "run", "./cmd/server"]
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      PORT: 8080
+      DATABASE_URL: postgres://gymbegin:gymbegin@db:5432/gymbegin?sslmode=disable
+      CORS_ORIGIN: http://localhost:5173
+      JWT_SECRET: replace-this-with-a-long-random-secret
+      FOOD_API_KEY: replace-with-api-key
+    depends_on:
+      - db
+
+volumes:
+  pgdata:

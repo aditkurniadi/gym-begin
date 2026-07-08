@@ -1,0 +1,35 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Backend
+backend/bin/
+backend/.env
+backend/.air.toml
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+
+# Go
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Coverage and caches
+.coverage
+coverage/
+*.coverprofile
